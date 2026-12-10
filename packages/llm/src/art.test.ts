@@ -26,6 +26,17 @@ describe("checkSvg", () => {
     it(`rejects ${label}`, () => assert.equal(checkSvg(svg).ok, false));
   }
 
+  it("drops comments instead of rejecting the drawing", () => {
+    const r = checkSvg(GOOD.replace("<circle", "<!-- the moon -->\n<circle"));
+    assert.deepEqual(r, { ok: true, svg: GOOD.replace("<circle", "\n<circle") });
+  });
+
+  it("still checks what a comment was wrapped around or left behind", () => {
+    assert.equal(checkSvg(GOOD.replace("</svg>", "<!-- --><script>x</script></svg>")).ok, false);
+    assert.equal(checkSvg(GOOD.replace("</svg>", "<!-<!-- x -->- y --></svg>")).ok, false);
+    assert.equal(checkSvg(GOOD.replace("</svg>", "<![CDATA[x]]></svg>")).ok, false);
+  });
+
   it("allows local references", () => {
     assert.equal(checkSvg(GOOD.replace("</svg>", '<use href="#g"/></svg>')).ok, true);
   });

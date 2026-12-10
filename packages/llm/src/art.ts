@@ -63,12 +63,15 @@ export function checkSvg(reply: string): SvgCheck {
   const start = reply.indexOf("<svg");
   const end = reply.lastIndexOf("</svg>");
   if (start < 0 || end < start) return { ok: false, problems: ["No <svg>...</svg> element found."] };
-  const svg = reply.slice(start, end + "</svg>".length);
+  // Comments are dropped rather than rejected: some models label every shape,
+  // and a second round-trip just to remove them doubles the wait. Everything
+  // below checks what's left, so a comment can't hide anything.
+  const svg = reply.slice(start, end + "</svg>".length).replace(/<!--[\s\S]*?-->/g, "");
   const problems: string[] = [];
 
   if (svg.length > ART_MAX_CHARS) problems.push(`The SVG is ${svg.length} characters; keep it under ${ART_MAX_CHARS}.`);
   if (!/viewBox\s*=\s*"0 0 256 256"/.test(svg)) problems.push(`Use viewBox="0 0 ${ART_VIEWBOX} ${ART_VIEWBOX}".`);
-  if (/<!|<\?/.test(svg)) problems.push("No comments, CDATA, doctypes or processing instructions.");
+  if (/<!|<\?/.test(svg)) problems.push("No CDATA, doctypes or processing instructions.");
 
   const tags = new Set([...svg.matchAll(/<\/?\s*([A-Za-z][\w:.-]*)/g)].map((m) => m[1]!));
   const banned = [...tags].filter((t) => !ALLOWED_ELEMENTS.has(t));

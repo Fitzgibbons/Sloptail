@@ -15,6 +15,7 @@
     "deploy": "npm run build && npm run deploy --workspace=apps/server",
     "test": "node --test \"packages/*/src/**/*.test.ts\"",
     "print": "node apps/print-bridge/src/main.ts",
+    "local": "sh scripts/local.sh",
     "typecheck": "tsc -b",
     "eval": "npm run eval --workspace=packages/llm",
     "test:watch": "node --test --watch \"packages/*/src/**/*.test.ts\"",

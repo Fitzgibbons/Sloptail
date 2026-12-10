@@ -47,6 +47,24 @@ Local dev reads `apps/server/.dev.vars` (gitignored; copy from `.dev.vars.exampl
 Secret values and the live URLs are in `CLAUDE.local.md` (gitignored). Never put
 them in this file, the README, or anything committed: the repo is public.
 
+## Running it all on one laptop
+
+No Cloudflare account and no OpenRouter key: a local model (Ollama), the
+Worker under `wrangler dev` listening on the network, and the print bridge.
+Guests on the same wifi open `http://<laptop-ip>:8787`.
+
+```bash
+brew install ollama
+cp apps/server/.dev.vars.example apps/server/.dev.vars   # uncomment the local-model lines, set BAR_TOKEN
+npm run local -- --printer <ip>                          # starts everything, prints the addresses
+```
+
+`LLM_BASE_URL` takes any OpenAI-compatible server. Measured on a recent
+laptop with `gemma4:31b` (a 19GB model), thinking off (`OPENROUTER_REASONING=none`; with thinking
+on a drink takes minutes): a drink in about 15-25s, a drawing in about 25-35s,
+one request at a time. The site is plain http there, so browser features that
+need https (`crypto.randomUUID`, the clipboard) need a fallback.
+
 ## Receipt printer
 
 Epson TM-T88VI, 80mm paper, Ethernet only (no wifi dongle). It's driven over

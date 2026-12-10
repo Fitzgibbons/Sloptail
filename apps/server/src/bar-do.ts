@@ -59,9 +59,9 @@ import {
   type SubmitInput,
 } from "@sloptail/state";
 import type { Env } from "./env.ts";
-import { artLlm } from "./models.ts";
+import { artLlm, ms } from "./models.ts";
 
-/** Print a ticket without its drawing if the drawing takes longer than this. */
+/** Print a ticket without its drawing if the drawing takes longer than this (ART_WAIT_MS overrides). */
 const ART_WAIT_MS = 30_000;
 /** Drawings in progress at once. */
 const ART_CONCURRENCY = 6;
@@ -274,7 +274,7 @@ export class BarDO extends DurableObject<Env> {
 
   /** Everything the print bridge needs in one call: what to print, and how to name the ingredients. */
   async getPrintQueue(): Promise<PrintQueue> {
-    const orders = readyToPrint(this.state, Date.now(), ART_WAIT_MS);
+    const orders = readyToPrint(this.state, Date.now(), ms(this.env.ART_WAIT_MS) ?? ART_WAIT_MS);
     const keys = orders.filter((o) => o.art === "done").map(artKey);
     const art = keys.length ? await this.ctx.storage.get<string>(keys) : new Map<string, string>();
     return {

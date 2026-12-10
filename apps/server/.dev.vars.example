@@ -1,3 +1,14 @@
 # Copy to .dev.vars (gitignored) for local dev.
 OPENROUTER_API_KEY=sk-or-...
 BAR_TOKEN=dev
+
+# To run without OpenRouter, point at any OpenAI-compatible server instead,
+# e.g. Ollama on this machine (`npm run local` starts it). No API key needed.
+# Local models are slower: give drinks and drawings more time. Values here
+# override the model settings in wrangler.jsonc.
+#LLM_BASE_URL=http://localhost:11434/v1
+#OPENROUTER_MODEL=gemma4:31b
+#OPENROUTER_REASONING=none
+#ART_REASONING=none
+#LLM_TIMEOUT_MS=90000
+#ART_WAIT_MS=120000

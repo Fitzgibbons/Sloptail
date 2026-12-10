@@ -1,7 +1,15 @@
 import type { Completion, CompletionRequest, LlmClient } from "./client.ts";
 
 export interface OpenRouterOptions {
-  apiKey: string;
+  /** Not needed by local servers (Ollama, LM Studio); sent as a bearer token when set. */
+  apiKey?: string | undefined;
+  /**
+   * Any OpenAI-compatible chat-completions API, e.g. "http://localhost:11434/v1"
+   * for Ollama. Default OpenRouter. Elsewhere the OpenRouter-only request
+   * fields (model fallbacks, the `reasoning` object) are left out, and
+   * `reasoning` is sent as the standard `reasoning_effort` instead.
+   */
+  baseUrl?: string | undefined;
   /** Primary model id, e.g. "anthropic/claude-opus-5". */
   model: string;
   /** Tried in order if the primary is unavailable. */
@@ -22,6 +30,8 @@ export interface OpenRouterOptions {
   appUrl?: string | undefined;
   fetch?: typeof fetch | undefined;
 }
+
+const OPENROUTER_URL = "https://openrouter.ai/api/v1";
 
 export class OpenRouterError extends Error {
   readonly status: number;
@@ -54,9 +64,14 @@ export class OpenRouterClient implements LlmClient {
       temperature: req.temperature ?? 0.8,
       max_tokens: req.maxTokens ?? 4000, // thinking tokens count against this on reasoning models
     };
-    if (this.opts.fallbackModels?.length) body.models = [this.opts.model, ...this.opts.fallbackModels];
-    if (this.opts.reasoning === "none") body.reasoning = { enabled: false };
-    else if (this.opts.reasoning) body.reasoning = { effort: this.opts.reasoning };
+    const baseUrl = (this.opts.baseUrl || OPENROUTER_URL).replace(/\/$/, "");
+    if (baseUrl !== OPENROUTER_URL) {
+      if (this.opts.reasoning) body.reasoning_effort = this.opts.reasoning;
+    } else {
+      if (this.opts.fallbackModels?.length) body.models = [this.opts.model, ...this.opts.fallbackModels];
+      if (this.opts.reasoning === "none") body.reasoning = { enabled: false };
+      else if (this.opts.reasoning) body.reasoning = { effort: this.opts.reasoning };
+    }
     if (req.jsonSchema && (this.opts.useJsonSchema ?? true)) {
       body.response_format = {
         type: "json_schema",
@@ -67,14 +82,12 @@ export class OpenRouterClient implements LlmClient {
     const timeout = AbortSignal.timeout(this.opts.timeoutMs ?? 25_000);
     const signal = req.signal ? AbortSignal.any([req.signal, timeout]) : timeout;
 
-    const headers: Record<string, string> = {
-      Authorization: `Bearer ${this.opts.apiKey}`,
-      "Content-Type": "application/json",
-    };
+    const headers: Record<string, string> = { "Content-Type": "application/json" };
+    if (this.opts.apiKey) headers.Authorization = `Bearer ${this.opts.apiKey}`;
     if (this.opts.appUrl) headers["HTTP-Referer"] = this.opts.appUrl;
     if (this.opts.appName) headers["X-Title"] = this.opts.appName;
 
-    const res = await this.fetchImpl("https://openrouter.ai/api/v1/chat/completions", {
+    const res = await this.fetchImpl(`${baseUrl}/chat/completions`, {
       method: "POST",
       headers,
       body: JSON.stringify(body),

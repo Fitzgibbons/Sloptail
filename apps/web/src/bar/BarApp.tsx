@@ -138,8 +138,8 @@ export function BarApp() {
                       </>
                     ) : (
                       <>
-                        <Button size="sm" onClick={() => act(() => api.claim(o.id))}>
-                          Start
+                        <Button size="sm" onClick={() => act(() => api.claim(o.id))} title={view?.printer ? "Moves it to Making and prints its ticket" : undefined}>
+                          {view?.printer ? "Start + print ticket" : "Start"}
                         </Button>
                         <ReprintButton order={o} onReprint={() => act(() => api.reprint(o.id))} />
                         <Button size="sm" variant="ghost" aria-label="Cancel" onClick={() => setCancelling(o.id)}>
@@ -159,6 +159,7 @@ export function BarApp() {
             </h2>
             {making.map((o) => (
               <OrderCard key={o.id} order={o} now={now}>
+                <TicketBadge order={o} printer={view?.printer ?? null} now={now} />
                 <Button size="sm" variant="ok" onClick={() => act(() => api.ready(o.id))}>
                   Ready
                 </Button>
@@ -281,6 +282,20 @@ function ReprintButton({ order, onReprint }: { order: Order; onReprint: () => vo
       Reprint
     </Button>
   );
+}
+
+/**
+ * Where this drink's ticket is. Tickets print once a drink is in Making, so
+ * this is what tells the bartender whether to look for the slip yet. Nothing
+ * is shown if no print bridge has ever checked in (a bar without a printer).
+ */
+function TicketBadge({ order, printer, now }: { order: Order; printer: BarView["printer"]; now: number }) {
+  if (!printer) return null;
+  if (order.printedAt !== undefined) return <Badge tone="ok">Ticket printed</Badge>;
+  if (now - printer.at > PRINTER_SILENT_MS) return <Badge tone="danger">No ticket: printer bridge offline</Badge>;
+  if (!printer.ok) return <Badge tone="danger">No ticket: printer error</Badge>;
+  if (order.art === undefined) return <Badge tone="warn">Ticket waiting for its drawing…</Badge>;
+  return <Badge tone="warn">Printing ticket…</Badge>;
 }
 
 function PrinterBadge({ printer, now }: { printer: BarView["printer"]; now: number }) {
