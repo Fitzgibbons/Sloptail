@@ -307,15 +307,23 @@ export function UserApp() {
   const [catalog, setCatalog] = useState(DEFAULT_CATALOG);
   /** False when the bar has turned mocktails off: the cocktail-or-mocktail step is skipped. */
   const [mocktails, setMocktails] = useState(true);
+  /** What the bar has run out of, as of the last look. */
+  const [unavailable, setUnavailable] = useState<string[]>([]);
+  // Looked up again whenever a drink is about to be ordered or the past drinks are opened:
+  // a drink ordered earlier may use something that has since run out.
   useEffect(() => {
     api
       .catalog()
       .then((r) => {
         setCatalog(makeCatalog(r.catalog));
         setMocktails(r.mocktails ?? true);
+        setUnavailable(r.unavailable ?? []);
       })
       .catch(() => {});
-  }, []);
+  }, [s.step === "proposal", drawer]);
+  /** Names of anything in this recipe the bar can't pour right now. */
+  const missingFrom = (p: Proposal): string[] =>
+    p.recipe.filter((r) => unavailable.includes(r.ingredient) || !catalog.byId.has(r.ingredient)).map((r) => catalog.byId.get(r.ingredient)?.name ?? r.ingredient.replaceAll("-", " "));
 
   // With mocktails off there's nothing to choose at the kind step: go straight on as a cocktail.
   useEffect(() => {
@@ -544,6 +552,7 @@ export function UserApp() {
             proposal={s.proposal}
             subtitle={s.proposalPrompt}
             note={s.proposalNote}
+            missing={missingFrom(s.proposal)}
             onTweak={tweak}
             onSubmit={submit}
             onRegenerate={generate}
@@ -569,6 +578,7 @@ export function UserApp() {
         <Drawer open={drawer} onClose={() => setDrawer(false)} title="My drinks">
           <PastOrders
             userId={user.userId}
+            missingFrom={missingFrom}
             onReorder={(order) => {
               setDrawer(false);
               saveActiveOrder(null);
@@ -677,10 +687,16 @@ function NameStep({ name, onChange, onNext }: { name: string; onChange: (n: stri
   );
 }
 
+/** "gin", "gin and tonic", "gin, tonic and lime". */
+function listOf(names: string[]): string {
+  return names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
 function ProposalStep({
   proposal,
   subtitle,
   note,
+  missing,
   onTweak,
   onSubmit,
   onRegenerate,
@@ -689,6 +705,8 @@ function ProposalStep({
   proposal: Proposal;
   subtitle?: string | undefined;
   note?: string | undefined;
+  /** Ingredients in this drink the bar has run out of. */
+  missing: string[];
   onTweak: (t: string) => void;
   onSubmit: () => void;
   onRegenerate: () => void;
@@ -700,8 +718,24 @@ function ProposalStep({
     <Stack gap={16}>
       <ProposalCard proposal={proposal} subtitle={subtitle} />
       {note ? <p className="small muted">{note}</p> : null}
+      {missing.length ? (
+        <>
+          <Banner tone="warn">
+            The bar has run out of {listOf(missing)}, so this can't be made as it is.
+          </Banner>
+          <Button
+            size="lg"
+            onClick={() =>
+              onTweak(`The bar has run out of ${listOf(missing)}. Redesign this drink without ${missing.length > 1 ? "them" : "it"}, keeping it as close to the original as you can.`)
+            }
+          >
+            Redesign it without {listOf(missing)}
+          </Button>
+        </>
+      ) : null}
       <Button
         size="lg"
+        disabled={missing.length > 0}
         loading={submitting}
         onClick={() => {
           setSubmitting(true);
