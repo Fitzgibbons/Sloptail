@@ -121,6 +121,19 @@ export function markPrinted(state: BarState, id: string, now: number): BarState 
   return { ...state, orders: { ...state.orders, [id]: { ...order, printedAt: now } } };
 }
 
+/**
+ * Self-service bar: the guest collects their own ticket from the printer and
+ * carries it to the bar, so nobody tracks the drink after that. Printing the
+ * ticket is the end of the order as far as the app is concerned.
+ */
+export function ticketPrinted(state: BarState, id: string, now: number): BarState {
+  let next = markPrinted(state, id, now);
+  if (getOrder(next, id).status === "queued") next = claimOrder(next, id, now);
+  if (getOrder(next, id).status === "making") next = markReady(next, id, now);
+  if (getOrder(next, id).status === "ready") next = markCollected(next, id, now);
+  return next;
+}
+
 /** Ask for another ticket (torn, smudged, dropped in the ice). */
 export function requestReprint(state: BarState, id: string): BarState {
   const { printedAt: _p, ...rest } = getOrder(state, id);

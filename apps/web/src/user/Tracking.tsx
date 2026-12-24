@@ -57,15 +57,16 @@ export function Tracking({
     };
   }, [orderId]);
 
+  // The ticket is out of the printer: that's the guest's cue to go and get it.
   useEffect(() => {
-    if (order?.status === "ready" && !announced.current) {
+    if (order?.status === "collected" && !announced.current) {
       announced.current = true;
       try {
         navigator.vibrate?.([200, 100, 200]);
       } catch {
         /* not supported */
       }
-      document.title = `🍸 ${order.proposal.name} is ready`;
+      document.title = `🍸 ${order.proposal.name}: ticket printed`;
     }
   }, [order]);
 
@@ -110,7 +111,12 @@ export function Tracking({
   if (order.status === "collected") {
     return (
       <Stack gap={16}>
-        <h1>Enjoy your {name}!</h1>
+        <Card tone="ok" className="ready-card stack">
+          <p className="muted">Your ticket is printed</p>
+          <h1>Head to the basement, find your drink ticket, and head to the bar.</h1>
+          <div className="big-name">{name}</div>
+          <p className="muted">Ticket #{order.id}, for {order.userName}</p>
+        </Card>
         <Button size="lg" onClick={() => onReorder(order)}>
           Another!
         </Button>
@@ -139,8 +145,9 @@ export function Tracking({
       <Card className="stack">
         <div className="row between">
           <h2>{name}</h2>
-          <Badge tone={order.status === "making" ? "accent" : undefined}>{order.status === "making" ? "in progress" : "queued"}</Badge>
+          <Badge tone="accent">printing</Badge>
         </div>
+        <Spinner label="Printing your ticket… stay put, we'll tell you when to go and get it." />
         {error ? <p className="small muted">Connection wobble, retrying…</p> : null}
       </Card>
       <details>
@@ -149,9 +156,6 @@ export function Tracking({
           <ProposalCard proposal={order.proposal} />
         </div>
       </details>
-      <Button variant="ghost" onClick={() => onDone(true)}>
-        Order another
-      </Button>
     </Stack>
   );
 }

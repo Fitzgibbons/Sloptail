@@ -34,7 +34,7 @@ import {
   createState,
   estimatedOut,
   markCollected,
-  markPrinted,
+  ticketPrinted,
   markReady,
   needsArt,
   readyToPrint,
@@ -390,7 +390,7 @@ export class BarDO extends DurableObject<Env> {
   }
 
   printed(id: string): Promise<Result<Order>> {
-    return this.mutateOrder((s) => markPrinted(s, id, Date.now()), id);
+    return this.mutateOrder((s) => ticketPrinted(s, id, Date.now()), id);
   }
 
   reprint(id: string): Promise<Result<Order>> {

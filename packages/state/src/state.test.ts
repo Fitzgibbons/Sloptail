@@ -29,6 +29,7 @@ import {
   submitOrder,
   unclaimOrder,
   type BarState,
+  ticketPrinted,
 } from "./index.ts";
 
 const request: UserRequest = { strength: "full", adventurousness: 2, prompt: "something citrusy" };
@@ -238,22 +239,24 @@ describe("printing", () => {
     const a = submitOrder(s, { userId: "u1", userName: "Ada", request, proposal: gt, now: 1 });
     const b = submitOrder(a.state, { userId: "u2", userName: "Bo", request, proposal: gt, now: 2 });
     s = b.state;
-    // Nothing prints until the bar starts making it.
-    assert.deepEqual(toPrint(s), []);
-    s = claimOrder(s, "2", 3);
-    s = claimOrder(s, "1", 4);
+    // Tickets print as soon as a drink is ordered: guests fetch their own.
     assert.deepEqual(toPrint(s).map((o) => o.id), ["1", "2"]);
 
     s = markPrinted(s, "1", 10);
     assert.equal(s.orders["1"]!.printedAt, 10);
-    assert.equal(s.orders["1"]!.status, "making");
     assert.deepEqual(toPrint(s).map((o) => o.id), ["2"]);
 
     s = requestReprint(s, "1");
     assert.deepEqual(toPrint(s).map((o) => o.id), ["1", "2"]);
 
-    s = markReady(s, "2", 20);
+    // A printed ticket is the end of the order: nothing left for the bar to track.
+    s = ticketPrinted(s, "2", 20);
+    assert.equal(s.orders["2"]!.status, "collected");
+    assert.equal(s.orders["2"]!.printedAt, 20);
     assert.deepEqual(toPrint(s).map((o) => o.id), ["1"]);
+    s = ticketPrinted(claimOrder(s, "1", 21), "1", 22);
+    assert.equal(s.orders["1"]!.status, "collected");
+    assert.deepEqual(queue(s), []);
     assert.throws(() => markPrinted(s, "nope", 1), StateError);
   });
 });
