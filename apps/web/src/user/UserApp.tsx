@@ -444,6 +444,7 @@ export function UserApp() {
                   : [
                       { value: "full", label: "Full strength" },
                       { value: "half", label: "Half strength" },
+                      { value: "double", label: "Double", hint: "(two drinks' worth of spirit in one glass)" },
                     ]
               }
             />

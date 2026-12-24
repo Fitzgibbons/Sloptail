@@ -251,9 +251,9 @@
     "clean"
    ],
    "alcoholic": false,
-   "unit": "pump",
-   "notes": "Thinned 1:1 with water. One pump is half a tablespoon",
-   "max": 3,
+   "unit": "barspoon",
+   "notes": "Thinned 1:1 with water. 1 barspoon is a teaspoon; 2 sweetens a sour drink",
+   "max": 4,
    "sugar": 35
   },
   {
@@ -268,7 +268,22 @@
    "alcoholic": true,
    "abv": 45,
    "unit": "dash",
-   "max": 4
+   "max": 6
+  },
+  {
+   "id": "vanilla-extract",
+   "name": "Vanilla extract",
+   "type": "flavoring",
+   "flavor": [
+    "vanilla",
+    "warm",
+    "perfumed"
+   ],
+   "alcoholic": true,
+   "abv": 35,
+   "unit": "barspoon",
+   "max": 0.5,
+   "notes": "No dasher on the bottle: 1/4 barspoon is plenty, 1/2 is a lot"
   },
   {
    "id": "soy-sauce",
@@ -281,8 +296,8 @@
    ],
    "alcoholic": false,
    "unit": "dash",
-   "notes": "Seasoning, not a flavour: 1 or 2 dashes",
-   "max": 3
+   "notes": "Seasoning: 1 or 2 dashes for a savoury edge, more only when it is the point",
+   "max": 4
   },
   {
    "id": "marmite",
@@ -297,11 +312,11 @@
    "alcoholic": false,
    "unit": "barspoon",
    "notes": "Stir into the spirit first so it dissolves",
-   "max": 0.5
+   "max": 1
   },
   {
    "id": "pickle-brine",
-   "name": "Pickle brine",
+   "name": "Pickle juice",
    "type": "flavoring",
    "flavor": [
     "salty",
@@ -311,8 +326,8 @@
    ],
    "alcoholic": false,
    "unit": "part",
-   "notes": "From the pickle jar",
-   "max": 0.5,
+   "notes": "The liquid from the pickle jar",
+   "max": 1,
    "acid": 1
   },
   {
@@ -352,7 +367,7 @@
    "alcoholic": false,
    "unit": "piece",
    "notes": "Heat builds as it sits",
-   "max": 2
+   "max": 3
   },
   {
    "id": "maraschino-cherry",
@@ -369,7 +384,7 @@
   },
   {
    "id": "pickle",
-   "name": "Pickle",
+   "name": "Pickle spear",
    "type": "garnish",
    "flavor": [
     "salty",
@@ -379,7 +394,7 @@
    ],
    "alcoholic": false,
    "unit": "piece",
-   "notes": "A slice or small spear on the rim",
+   "notes": "A whole spear or slice from the jar, on the rim or in the glass",
    "max": 1
   }
  ],

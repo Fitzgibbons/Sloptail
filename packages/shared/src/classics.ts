@@ -320,12 +320,14 @@ export const CLASSICS: Classic[] = [
 export function classicsFor(strength: Strength, catalog: Catalog = DEFAULT_CATALOG): Classic[] {
   const has = (id: string) => catalog.byId.has(id);
   const isGarnish = (id: string) => DEFAULT_CATALOG.byId.get(id)?.type === "garnish";
-  return CLASSICS.filter((c) => c.strengths.includes(strength)).flatMap((c) => {
+  // A double is the full-strength classic with twice the spirit.
+  const scale = strength === "half" ? 0.5 : strength === "double" ? 2 : 1;
+  return CLASSICS.filter((c) => c.strengths.includes(strength === "double" ? "full" : strength)).flatMap((c) => {
     const kept = c.proposal.recipe.filter((r) => has(r.ingredient) || !isGarnish(r.ingredient)).map((r) => inBarUnit(r, catalog));
     if (!kept.every((r) => has(r.ingredient))) return [];
     const recipe =
-      strength === "half"
-        ? kept.map((r) => (catalog.byId.get(r.ingredient)?.type === "base" && r.amount !== "fill" ? { ...r, amount: r.amount / 2 } : r))
+      scale !== 1
+        ? kept.map((r) => (catalog.byId.get(r.ingredient)?.type === "base" && r.amount !== "fill" ? { ...r, amount: r.amount * scale } : r))
         : kept;
     return [{ ...c, proposal: { ...c.proposal, recipe } }];
   });

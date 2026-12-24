@@ -105,6 +105,8 @@ export const ALCOHOL_BUDGET: Record<Strength, { min: number; max: number }> = {
   trace: { min: 0, max: 1.5 },
   half: { min: 5, max: 12 },
   full: { min: 12, max: 22 },
+  // Two standard measures: 3 parts of a 40% spirit = 36ml.
+  double: { min: 26, max: 40 },
 };
 
 /** Budgets are targets, not tripwires: 2 parts of a 40% spirit shouldn't bounce. */

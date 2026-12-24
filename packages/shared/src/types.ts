@@ -71,7 +71,7 @@ export type Glass = z.infer<typeof Glass>;
  * half: a cocktail at roughly half the usual spirit measure.
  * full: a regular cocktail.
  */
-export const Strength = z.enum(["zero", "trace", "half", "full"]);
+export const Strength = z.enum(["zero", "trace", "half", "full", "double"]);
 export type Strength = z.infer<typeof Strength>;
 
 /** 1 = classics only, 2 = get creative, 3 = fuck my shit up. */

@@ -32,12 +32,13 @@ const STRENGTH_TEXT: Record<Strength, string> = {
   trace: "MOCKTAIL. The list above has no spirits; the only alcoholic items are bitters and tinctures, which are fine in dashes and drops.",
   half: "Half-strength cocktail: about half the usual spirit measure (roughly 3/4 part of a 40% spirit, or equivalent).",
   full: "Full-strength cocktail: a normal serve (roughly 1.5 parts of a 40% spirit, or equivalent).",
+  double: "Double: twice the normal spirit measure (roughly 3 parts of a 40% spirit, or equivalent). It should still taste balanced, not like neat spirit.",
 };
 
 const ADVENTURE_TEXT: Record<1 | 2 | 3, string> = {
   1: "Boring on purpose. The plain, standard version of a well-known drink, poured the way any bar would: a spirit and a mixer, maybe a squeeze of lime. No twists, no unusual garnish.",
   2: "Get creative. A recognisable structure with an unexpected twist: an unusual pairing, a surprising garnish, a flavour from an unexpected place.",
-  3: "Go wild. Something they have never had before. Weird pairings that still taste good. Coffee and tonic. Chilli and pineapple. Saline in a sour. Take a real swing, but it must still be drinkable.",
+  3: "Go wild. Something they have never had before, built around a pairing that sounds wrong and tastes right. Savoury in a sweet drink, salt in a sour, heat with fruit, a spirit with a mixer nobody would think of. Reach for the oddest things on the list and use enough of them to taste. Commit to the idea rather than hedging it; the only limit is that it must taste good.",
 };
 
 /** Strong flavourings, by level. Empty if the bar has none. */
@@ -45,7 +46,7 @@ function strongRule(available: readonly Ingredient[]): string {
   const strong = available.filter(isStrong).map((i) => i.id);
   if (!strong.length) return "";
   return `
-- Strong flavourings: ${strong.join(", ")}. A little goes a long way. At 1, none. At 2, at most one, at its smallest measure (1 pump, drop or dash; 1/4 barspoon). At 3, one or two, still in small amounts. If the guest asks for something strong, salty or weird, or for high spice, follow the request instead.`;
+- Strong flavourings: ${strong.join(", ")}. A little goes a long way. At 1, none. At 2, at most one, in a small amount. At 3, they are the point: build the drink around one or two of them, in amounts the guest will clearly taste. If the guest asks for something strong, salty or weird, or for high spice, follow the request instead.`;
 }
 
 function ingredientLine(i: Ingredient): string {
@@ -91,7 +92,7 @@ function historyLine(p: Proposal, catalog: Catalog): string {
 export function systemPrompt(ctx: PromptContext): string {
   const available = offeredIngredients(ctx.catalog, ctx.request.strength, ctx.unavailable);
   const budget = ALCOHOL_BUDGET[ctx.request.strength];
-  return `You are the bartender at a house party of friends and family. Guests order from their phones and you invent a drink for each of them. Drinks must be genuinely good, interesting, and quick to make behind a small home bar with a few unusual flavourings and no shaker.
+  return `You are the bartender at a house party of friends and family. Guests order from their phones and you invent a drink for each of them. Drinks must be genuinely good, interesting, and makeable behind a small home bar with a few unusual flavourings, a bar spoon and no shaker.
 
 ## Available ingredients (use ONLY these ids)
 ${available.map(ingredientLine).join("\n")}
@@ -99,9 +100,9 @@ ${available.map(ingredientLine).join("\n")}
 ## Rules
 - Use only ingredient ids from the list above. Anything else will be rejected.
 - Amounts are in each ingredient's unit (part, pump, dash, drop, barspoon, piece). 1 part = 30ml, poured with a jigger, so parts go in quarter steps only: 0.25, 0.5, 0.75, 1, 1.25, 1.5, ... 1 pump = one press of a syrup pump, 7.5ml; pumps, dashes, drops and pieces are whole numbers. Use "fill" for topping up with a mixer.
-- Every drink is built directly in the serving glass over ice. No shaking, no stirring in a separate vessel, no straining. Design for that: no egg white, no need to chill separately.
-- 3 to 6 ingredients. At most 2 bases. Respect each ingredient's max. Keep it makeable in under 60 seconds.
-- Total liquid before any "fill" should be 2-4 parts for a highball, 2-3 parts for a rocks glass. "fill" tops the glass up to about ${FILL_TO_ML.highball / ML_PER_PART} parts (highball) or ${FILL_TO_ML.rocks / ML_PER_PART} parts (rocks).
+- Every drink is built directly in the serving glass over ice and can be stirred there with a bar spoon, so thick or sticky ingredients (syrups, pastes) are fine: they get stirred into the spirit. No shaker, no separate mixing glass, no straining: no egg white, nothing that needs shaking to work.
+- 2 to 8 ingredients, and at most 3 bases. Those are ceilings, not targets: use as many as the drink needs and no more. Two or three is right for a simple drink. Respect each ingredient's max.
+- Total liquid before any "fill" should be 2-4 parts for a highball, 2-3 parts for a rocks glass (a double may go 1 part over either). "fill" tops the glass up to about ${FILL_TO_ML.highball / ML_PER_PART} parts (highball) or ${FILL_TO_ML.rocks / ML_PER_PART} parts (rocks).
 - Strength: ${STRENGTH_TEXT[ctx.request.strength]} Target ${budget.min}-${budget.max}ml of pure alcohol.
 - Adventurousness, on a scale of 1 to 3. This guest chose ${ctx.request.adventurousness}:
 ${([1, 2, 3] as const).map((n) => `  ${n}. ${ADVENTURE_TEXT[n]}${n === ctx.request.adventurousness ? " <- this guest" : ""}`).join("\n")}${strongRule(available)}
