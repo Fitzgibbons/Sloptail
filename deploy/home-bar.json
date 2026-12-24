@@ -1,0 +1,387 @@
+{
+ "ingredients": [
+  {
+   "id": "gin",
+   "name": "Gin",
+   "type": "base",
+   "flavor": [
+    "juniper",
+    "botanical",
+    "dry",
+    "citrus"
+   ],
+   "alcoholic": true,
+   "abv": 40,
+   "unit": "part"
+  },
+  {
+   "id": "rum",
+   "name": "Rum",
+   "type": "base",
+   "flavor": [
+    "sweet",
+    "molasses",
+    "warm"
+   ],
+   "alcoholic": true,
+   "abv": 40,
+   "unit": "part"
+  },
+  {
+   "id": "vodka",
+   "name": "Vodka",
+   "type": "base",
+   "flavor": [
+    "neutral",
+    "clean"
+   ],
+   "alcoholic": true,
+   "abv": 40,
+   "unit": "part"
+  },
+  {
+   "id": "tequila",
+   "name": "Tequila",
+   "type": "base",
+   "flavor": [
+    "agave",
+    "earthy",
+    "bright"
+   ],
+   "alcoholic": true,
+   "abv": 40,
+   "unit": "part"
+  },
+  {
+   "id": "sweet-vermouth",
+   "name": "Sweet vermouth",
+   "type": "base",
+   "flavor": [
+    "herbal",
+    "sweet",
+    "wine",
+    "bitter"
+   ],
+   "alcoholic": true,
+   "abv": 16,
+   "unit": "part",
+   "sugar": 15,
+   "acid": 0.5
+  },
+  {
+   "id": "soju",
+   "name": "Soju",
+   "type": "base",
+   "flavor": [
+    "neutral",
+    "soft",
+    "clean",
+    "lightly-sweet"
+   ],
+   "alcoholic": true,
+   "abv": 20.1,
+   "unit": "part",
+   "notes": "Half the strength of a spirit: a full-strength drink takes about 3 parts",
+   "sugar": 2
+  },
+  {
+   "id": "yogurt-soju",
+   "name": "Yogurt soju",
+   "type": "base",
+   "flavor": [
+    "creamy",
+    "tangy",
+    "sweet",
+    "yoghurt"
+   ],
+   "alcoholic": true,
+   "abv": 12,
+   "unit": "part",
+   "notes": "Sweet and milky-tasting; weak, so it works as a long pour",
+   "sugar": 9,
+   "acid": 0.4
+  },
+  {
+   "id": "soda",
+   "name": "Club soda",
+   "type": "mixer",
+   "flavor": [
+    "neutral",
+    "sparkling"
+   ],
+   "alcoholic": false,
+   "unit": "part"
+  },
+  {
+   "id": "tonic",
+   "name": "Tonic water",
+   "type": "mixer",
+   "flavor": [
+    "bitter",
+    "quinine",
+    "sparkling"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "sugar": 8.5,
+   "acid": 0.3
+  },
+  {
+   "id": "cola",
+   "name": "Coke",
+   "type": "mixer",
+   "flavor": [
+    "sweet",
+    "caramel",
+    "sparkling"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "sugar": 10.6,
+   "acid": 0.1
+  },
+  {
+   "id": "ginger-beer",
+   "name": "Ginger beer",
+   "type": "mixer",
+   "flavor": [
+    "spicy",
+    "ginger",
+    "sparkling",
+    "sweet"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "sugar": 10,
+   "acid": 0.3
+  },
+  {
+   "id": "grapefruit-seltzer",
+   "name": "Ruby red grapefruit seltzer",
+   "type": "mixer",
+   "flavor": [
+    "grapefruit",
+    "citrus",
+    "sparkling",
+    "dry"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "notes": "Unsweetened"
+  },
+  {
+   "id": "pineapple-juice",
+   "name": "Pineapple juice",
+   "type": "mixer",
+   "flavor": [
+    "tropical",
+    "sweet",
+    "fruity"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "sugar": 10,
+   "acid": 0.8
+  },
+  {
+   "id": "cranberry-juice",
+   "name": "Cranberry juice",
+   "type": "mixer",
+   "flavor": [
+    "tart",
+    "fruity",
+    "sweet",
+    "red"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "sugar": 11,
+   "acid": 1
+  },
+  {
+   "id": "grapefruit-juice",
+   "name": "Fresh grapefruit juice",
+   "type": "mixer",
+   "flavor": [
+    "grapefruit",
+    "bitter",
+    "citrus",
+    "tart"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "sugar": 7,
+   "acid": 1.3
+  },
+  {
+   "id": "lime-juice",
+   "name": "Lime juice",
+   "type": "flavoring",
+   "flavor": [
+    "sour",
+    "citrus"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "max": 1,
+   "sugar": 1.5,
+   "acid": 6
+  },
+  {
+   "id": "lemon-juice",
+   "name": "Lemon juice",
+   "type": "flavoring",
+   "flavor": [
+    "sour",
+    "citrus",
+    "bright"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "max": 1,
+   "sugar": 2.5,
+   "acid": 5
+  },
+  {
+   "id": "agave-syrup",
+   "name": "Agave syrup",
+   "type": "flavoring",
+   "flavor": [
+    "sweet",
+    "clean"
+   ],
+   "alcoholic": false,
+   "unit": "pump",
+   "notes": "Thinned 1:1 with water. One pump is half a tablespoon",
+   "max": 3,
+   "sugar": 35
+  },
+  {
+   "id": "angostura",
+   "name": "Angostura bitters",
+   "type": "flavoring",
+   "flavor": [
+    "bitter",
+    "spice",
+    "clove"
+   ],
+   "alcoholic": true,
+   "abv": 45,
+   "unit": "dash",
+   "max": 4
+  },
+  {
+   "id": "soy-sauce",
+   "name": "Soy sauce",
+   "type": "flavoring",
+   "flavor": [
+    "salty",
+    "umami",
+    "savoury"
+   ],
+   "alcoholic": false,
+   "unit": "dash",
+   "notes": "Seasoning, not a flavour: 1 or 2 dashes",
+   "max": 3
+  },
+  {
+   "id": "marmite",
+   "name": "Marmite",
+   "type": "flavoring",
+   "flavor": [
+    "salty",
+    "umami",
+    "malty",
+    "yeasty"
+   ],
+   "alcoholic": false,
+   "unit": "barspoon",
+   "notes": "Stir into the spirit first so it dissolves",
+   "max": 0.5
+  },
+  {
+   "id": "pickle-brine",
+   "name": "Pickle brine",
+   "type": "flavoring",
+   "flavor": [
+    "salty",
+    "sour",
+    "dill",
+    "savoury"
+   ],
+   "alcoholic": false,
+   "unit": "part",
+   "notes": "From the pickle jar",
+   "max": 0.5,
+   "acid": 1
+  },
+  {
+   "id": "mint-sprig",
+   "name": "Mint sprig",
+   "type": "garnish",
+   "flavor": [
+    "herbal",
+    "fresh"
+   ],
+   "alcoholic": false,
+   "unit": "piece",
+   "max": 2
+  },
+  {
+   "id": "cucumber-slice",
+   "name": "Cucumber slice",
+   "type": "garnish",
+   "flavor": [
+    "fresh",
+    "green",
+    "cool"
+   ],
+   "alcoholic": false,
+   "unit": "piece",
+   "max": 3
+  },
+  {
+   "id": "jalapeno-slice",
+   "name": "Jalapeño slice",
+   "type": "garnish",
+   "flavor": [
+    "hot",
+    "green",
+    "vegetal"
+   ],
+   "alcoholic": false,
+   "unit": "piece",
+   "notes": "Heat builds as it sits",
+   "max": 2
+  },
+  {
+   "id": "maraschino-cherry",
+   "name": "Maraschino cherry",
+   "type": "garnish",
+   "flavor": [
+    "sweet",
+    "cherry",
+    "almond"
+   ],
+   "alcoholic": false,
+   "unit": "piece",
+   "max": 2
+  },
+  {
+   "id": "pickle",
+   "name": "Pickle",
+   "type": "garnish",
+   "flavor": [
+    "salty",
+    "sour",
+    "dill",
+    "crunchy"
+   ],
+   "alcoholic": false,
+   "unit": "piece",
+   "notes": "A slice or small spear on the rim",
+   "max": 1
+  }
+ ],
+ "printerIp": ""
+}

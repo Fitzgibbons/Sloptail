@@ -56,6 +56,12 @@ export const CATALOG: Ingredient[] = [
  * the admin can add them by name without a model call to describe them.
  */
 export const KNOWN_EXTRAS: Ingredient[] = [
+  { id: "gin", name: "Gin", type: "base", flavor: ["juniper", "botanical", "dry", "citrus"], alcoholic: true, abv: 40, unit: "part" },
+  // No "peppery" tag: that one counts as heat (HEAT_TAGS in recipe.ts).
+  { id: "tequila", name: "Tequila", type: "base", flavor: ["agave", "earthy", "bright"], alcoholic: true, abv: 40, unit: "part" },
+  { id: "cranberry-juice", name: "Cranberry juice", type: "mixer", flavor: ["tart", "fruity", "sweet", "red"], alcoholic: false, unit: "part", sugar: 11, acid: 1 },
+  { id: "grapefruit-juice", name: "Grapefruit juice", type: "mixer", flavor: ["grapefruit", "bitter", "citrus", "tart"], alcoholic: false, unit: "part", sugar: 7, acid: 1.3 },
+  { id: "lemon-juice", name: "Lemon juice", type: "flavoring", flavor: ["sour", "citrus", "bright"], alcoholic: false, unit: "part", max: 1, sugar: 2.5, acid: 5 },
   { id: "dry-vermouth", name: "Dry vermouth", type: "base", flavor: ["herbal", "dry", "wine", "floral"], alcoholic: true, abv: 18, unit: "part", sugar: 3, acid: 0.5 },
   { id: "wine", name: "Wine", type: "base", flavor: ["dry", "fruity", "wine"], alcoholic: true, abv: 12, unit: "part", sugar: 0.3, acid: 0.6, notes: "Say red or white in the name" },
   { id: "red-wine", name: "Red wine", type: "base", flavor: ["dry", "fruity", "wine", "tannic"], alcoholic: true, abv: 12, unit: "part", sugar: 0.3, acid: 0.6 },

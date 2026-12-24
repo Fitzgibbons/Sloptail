@@ -2,6 +2,14 @@
 OPENROUTER_API_KEY=sk-or-...
 BAR_TOKEN=dev
 
+# To use Claude through Anthropic's API instead of OpenRouter, set a key from
+# the Claude Console. It takes precedence over everything below.
+#ANTHROPIC_API_KEY=sk-ant-...
+#ANTHROPIC_MODEL=claude-opus-5-5
+
+# No alcohol-free drinks at this bar: guests only pick full or half strength.
+#MOCKTAILS=off
+
 # To run without OpenRouter, point at any OpenAI-compatible server instead,
 # e.g. Ollama on this machine (`npm run local` starts it). No API key needed.
 # Local models are slower: give drinks and drawings more time. Values here

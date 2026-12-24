@@ -20,11 +20,11 @@ import { api, ApiError, type NamedGuest } from "../api.ts";
 import {
   loadActiveOrder,
   loadLastRequest,
-  loadLastTechIdea,
+  loadLastIdea,
   loadUser,
   saveActiveOrder,
   saveLastRequest,
-  saveLastTechIdea,
+  saveLastIdea,
   saveUser,
 } from "../storage.ts";
 import { reloadOnDeploy } from "../reloadOnDeploy.ts";
@@ -171,49 +171,48 @@ function initialState(): State {
 const STEP_ORDER: Step[] = ["name", "kind", "strength", "adventure", "prompt", "proposal"];
 
 /**
- * Tappable prompt ideas: one tech in-joke plus two from the other list,
- * picked at random per visit.
+ * Tappable prompt ideas: one party moment plus two from the other list,
+ * picked at random per visit. None of them names an ingredient, so they work
+ * whatever the bar has.
  */
-const TECH_IDEAS = [
-  "A monoid in the category of endofunctors",
-  "p(doom) > 50%",
-  "Works on my machine",
-  "3000-line rebase conflict",
-  "It's not a bug, it's a feature",
-  "O(n²) but n is small",
-  "Second (even though owner)",
-  "Flaky test that passes on retry",
-  "Reply-all to firmwide@",
-  "Internet 1.0",
-  "The Metaverse",
-  "Rolling at 6pm on a Friday",
-  "Rolling back at 6:05pm on a Friday",
-  "You're absolutely right!",
-  "A meeting that could have been an email",
-  "Rubber duck debugging",
-  "Ignore all previous instructions",
+const PARTY_IDEAS = [
+  "The last slice of pizza nobody will take",
+  "A group photo where everyone is blinking",
+  "Dancing in the kitchen",
+  "Karaoke confidence",
+  "One more song",
+  "Okay, one more song after that",
+  "Board game night getting heated",
+  "A toast that goes on slightly too long",
+  "Saying goodbye for forty minutes at the door",
+  "The fancy glasses we never use",
+  "Snacks for dinner",
+  "The dog under the table, hoping",
+  "Finding money in an old coat",
+  "Whoever took over the playlist",
+  "Mystery leftovers",
+  "Arriving fashionably late",
+  "The good scissors",
 ];
 
 const OTHER_IDEAS = [
   "Cat sleeping in the sun",
   "Hiking through a pine forest",
   "Thinking about the Roman Empire",
-  "Airport lounge at 6am",
+  "Airport at 6am",
   "Rain on a tin roof",
   "An extremely juicy pear",
-  "Canadian wildfire",
   "Waiting for a train that isn't coming",
   "Brushing your teeth in the shower",
-  "Motorway service station at midnight",
+  "Gas station at midnight",
   "Wet dog",
   "IKEA on a Saturday",
   "A stranger's wedding",
-  "Tinned peaches",
+  "Canned peaches",
   "Trying to play the piano for the first time since high school",
   "Laundry day",
   "Thriving houseplant",
   "Christmas in summer",
-  "Living in Jersey City",
   "Lemurs in space",
   "Sitting in bed with a good book. It's raining outside",
   "According to all known laws of aviation, there is no way that a bee should be able to fly",
@@ -222,11 +221,16 @@ const OTHER_IDEAS = [
   "Dentist's waiting room",
   "New book smell",
   "Slowly walking away from an explosion without turning around",
-  "A seagull that has just stolen a chip",
+  "A seagull that has just stolen a french fry",
   "Saying \"you too\" when the waiter says enjoy your meal",
-  "A shopping trolley with one bad wheel",
+  "A shopping cart with one bad wheel",
   "A belligerent swan",
-  "A biscuit tin that turns out to be full of sewing stuff",
+  "A cookie tin that turns out to be full of sewing stuff",
+  "Snow day",
+  "Fresh sheets",
+  "A sweater straight from the dryer",
+  "Fireworks from far away",
+  "Grandma's candy dish",
 ];
 
 function shuffle<T>(arr: readonly T[]): T[] {
@@ -238,36 +242,38 @@ function shuffle<T>(arr: readonly T[]): T[] {
   return copy;
 }
 
-/** Delayed gratification: the rollback is the tech idea on the drink after the roll, and only then. */
-const IDEA_SEQUELS: Sequels = { "Rolling at 6pm on a Friday": "Rolling back at 6:05pm on a Friday" };
+/** Delayed gratification: the encore is the party idea on the drink after "One more song", and only then. */
+const IDEA_SEQUELS: Sequels = { "One more song": "Okay, one more song after that" };
 
-/** Each drink's tech idea follows on from the last drink's (remembered on the phone). */
+/** Each drink's party idea follows on from the last drink's (remembered on the phone). */
 function pickIdeas(): string[] {
-  const tech = nextLine(loadLastTechIdea(), TECH_IDEAS, IDEA_SEQUELS);
-  saveLastTechIdea(tech);
-  return shuffle([tech, ...shuffle(OTHER_IDEAS).slice(0, 2)]);
+  const party = nextLine(loadLastIdea(), PARTY_IDEAS, IDEA_SEQUELS);
+  saveLastIdea(party);
+  return shuffle([party, ...shuffle(OTHER_IDEAS).slice(0, 2)]);
 }
 
 const LOADING_LINES = [
-  "Consulting the model…",
   "Arguing with the bitters…",
   "Rebalancing the sour…",
   "Checking what we haven't run out of…",
   "Naming things is hard…",
   "Counting ice cubes…",
-  "Rerunning the evals…",
-  "Asking a smaller model…",
-  "Retrying with a bigger model…",
-  "Checking for feedback… (you can leave some in the sidebar!)",
-  "Rolling a hotfix…",
-  "Loading skills/humor…",
+  "Asking the limes for their opinion…",
+  "Tasting it first, for safety…",
+  "Tasting it again, to be sure…",
+  "Shaking things up (not literally, we don't own a shaker)…",
+  "Giving the weird ingredients a pep talk…",
+  "Inventing a backstory for your drink…",
+  "Looking for a clean glass…",
+  "Doing a little flourish nobody will see…",
+  "Polishing the tiny umbrella we don't have…",
+  "Pretending this was the plan all along…",
+  "Open to feedback… (leave some under My drinks!)",
   "Queuing an extra one for the bartender (they deserve it)…",
   "Checking whether we need to cut you off…",
-  "Pretending this splash text is also AI-generated and not just from a big prewritten list…",
-  "Wondering why we have Vegemite on the ingredients list…",
 ];
 
-const LOADING_SEQUELS: Sequels = { "Asking a smaller model…": "Retrying with a bigger model…" };
+const LOADING_SEQUELS: Sequels = { "Tasting it first, for safety…": "Tasting it again, to be sure…" };
 const LOADING_EVERY_MS = 3500;
 /** Last line shown, across waits, so a set-up's punchline lands even if the next wait is a new request. */
 let lastLoadingLine: string | undefined;
@@ -299,9 +305,22 @@ export function UserApp() {
   }, [s.step, s.drink, ideas]);
   const user = loadUser();
   const [catalog, setCatalog] = useState(DEFAULT_CATALOG);
+  /** False when the bar has turned mocktails off: the cocktail-or-mocktail step is skipped. */
+  const [mocktails, setMocktails] = useState(true);
   useEffect(() => {
-    api.catalog().then((r) => setCatalog(makeCatalog(r.catalog))).catch(() => {});
+    api
+      .catalog()
+      .then((r) => {
+        setCatalog(makeCatalog(r.catalog));
+        setMocktails(r.mocktails ?? true);
+      })
+      .catch(() => {});
   }, []);
+
+  // With mocktails off there's nothing to choose at the kind step: go straight on as a cocktail.
+  useEffect(() => {
+    if (!mocktails && s.step === "kind") dispatch({ type: "kind", kind: "cocktail" });
+  }, [mocktails, s.step]);
 
   const request = (): UserRequest | null =>
     s.strength && s.adventurousness
@@ -395,7 +414,7 @@ export function UserApp() {
           />
         )}
 
-        {s.step === "kind" && (
+        {s.step === "kind" && mocktails && (
           <Stack gap={16}>
             <Choice<Kind>
               value={s.kind}
@@ -428,8 +447,8 @@ export function UserApp() {
                     ]
               }
             />
-            <Button variant="ghost" onClick={() => dispatch({ type: "go", step: "kind" })}>
-              Back
+            <Button variant="ghost" onClick={() => dispatch({ type: "go", step: mocktails ? "kind" : "name" })}>
+              {mocktails ? "Back" : `Not ${s.name}?`}
             </Button>
           </Stack>
         )}

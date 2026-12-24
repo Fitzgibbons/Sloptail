@@ -1,0 +1,55 @@
+[Unit]
+Description=Sloptail (AI cocktail bar)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/sloptail
+StateDirectory=sloptail
+Environment=PORT=8047 BIND=127.0.0.1 NODE_ENV=production
+# How hard Claude thinks: drinks are quick, the ticket drawing gets a little longer.
+Environment=OPENROUTER_REASONING=low ART_REASONING=medium
+# This bar serves no mocktails. Remove the line to offer them again.
+Environment=MOCKTAILS=off
+# One line each, in root-only files. systemd hands the service read-only copies.
+# Set them with deploy/set-secret.sh.
+LoadCredential=bar-token:/etc/sloptail/bar-token
+LoadCredential=anthropic-api-key:/etc/sloptail/anthropic-api-key
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning /opt/sloptail/apps/server/node/main.ts
+Restart=on-failure
+RestartSec=2
+
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+# AF_INET6 as well: the service calls out to Anthropic's API.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+# No MemoryDenyWriteExecute: Node's JIT needs writable-executable memory.
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+# V8 asks for memory protection keys at start and is killed without these.
+SystemCallFilter=pkey_alloc pkey_free pkey_mprotect
+# No IPAddressDeny: unlike our other sites this one makes outbound calls (the model).
+UMask=0077
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target

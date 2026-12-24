@@ -12,6 +12,7 @@
     "eval": "node evals/run.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@sloptail/shared": "*",
     "zod": "^4"
   },

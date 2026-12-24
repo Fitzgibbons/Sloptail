@@ -63,6 +63,6 @@ export const saveLastRequest = (r: UserRequest) => write(KEY_REQUEST, r);
 export const loadActiveOrder = () => read<string>(KEY_ACTIVE);
 export const saveActiveOrder = (id: string | null) => write(KEY_ACTIVE, id);
 
-/** The tech prompt idea shown for the last drink, so the next drink's can follow on from it. */
-export const loadLastTechIdea = () => read<string>(KEY_LAST_IDEA) ?? undefined;
-export const saveLastTechIdea = (idea: string) => write(KEY_LAST_IDEA, idea);
+/** The party prompt idea shown for the last drink, so the next drink's can follow on from it. (The key's name is from when these were tech jokes.) */
+export const loadLastIdea = () => read<string>(KEY_LAST_IDEA) ?? undefined;
+export const saveLastIdea = (idea: string) => write(KEY_LAST_IDEA, idea);

@@ -57,7 +57,8 @@ function unwrap<T>(c: { json: (o: unknown, status?: 404 | 409 | 200) => Response
 
 app.get("/health", (c) => c.json({ ok: true }));
 
-app.get("/catalog", async (c) => c.json(await bar(c.env).getCatalog()));
+/** The bar's ingredients, and whether guests are offered alcohol-free and low-alcohol drinks. */
+app.get("/catalog", async (c) => c.json({ ...(await bar(c.env).getCatalog()), mocktails: c.env.MOCKTAILS !== "off" }));
 
 const TOO_MANY = "Easy there. The bartender-bot needs a minute; try again shortly.";
 
@@ -237,7 +238,7 @@ function llmFailure(c: { json: (o: unknown, status: 502 | 504) => Response }, e:
     return c.json({ error: "The bartender-bot got confused. Try rephrasing, or pick a classic.", attempts: e.attempts.length }, 502);
   }
   const msg = (e as Error)?.message ?? String(e);
-  const timeout = /abort|timeout/i.test(msg);
+  const timeout = /abort|timeout|timed out/i.test(msg);
   return c.json({ error: timeout ? "The bartender-bot is thinking too slowly. Try again." : "The bartender-bot is unreachable. Pick a classic for now." }, timeout ? 504 : 502);
 }
 

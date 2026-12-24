@@ -1,6 +1,6 @@
 /**
- * Lines with a punchline that only lands after a set-up line: "Asking a
- * smaller model…", then "Retrying with a bigger model…". A sequel is never
+ * Lines with a punchline that only lands after a set-up line: "Tasting it
+ * first, for safety…", then "Tasting it again, to be sure…". A sequel is never
  * picked on its own, and always comes next after its set-up.
  * Maps set-up -> sequel.
  */

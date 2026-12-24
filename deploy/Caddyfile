@@ -1,0 +1,5 @@
+# Replace example.com with the site's name before installing to /etc/caddy/Caddyfile.
+example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8047
+}

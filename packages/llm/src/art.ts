@@ -33,7 +33,7 @@ Draw the concept behind what the guest asked for: the idea, image, mood or joke 
 ## Style
 - Bold graphic illustration in the style of a good rubber stamp or linocut: confident black outlines, solid black shapes, lots of white paper.
 - Fill the frame: the subject spans most of the 256 units and is centred. No border or frame around it.
-- Keep it workplace-appropriate: nothing sexual, violent, hateful, or about real people. If the request points there, draw something wholesome and witty instead.
+- Keep it family-friendly: nothing sexual, violent, hateful, or about real people. If the request points there, draw something wholesome and witty instead.
 
 ## Format
 - A single <svg> element with xmlns="http://www.w3.org/2000/svg" and viewBox="0 0 ${ART_VIEWBOX} ${ART_VIEWBOX}". Start with a white background rect.

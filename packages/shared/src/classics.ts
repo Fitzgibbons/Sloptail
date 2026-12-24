@@ -101,6 +101,63 @@ export const CLASSICS: Classic[] = [
     },
   },
   {
+    id: "gin-tonic",
+    strengths: ["half", "full"],
+    proposal: {
+      name: "Gin & Tonic",
+      description: "Gin and tonic with a squeeze of lime.",
+      glass: "highball",
+      recipe: [
+        { ingredient: "gin", amount: 1.5 },
+        { ingredient: "lime-juice", amount: 0.25 },
+        { ingredient: "tonic", amount: "fill" },
+      ],
+    },
+  },
+  {
+    id: "ranch-water",
+    strengths: ["half", "full"],
+    proposal: {
+      name: "Ranch Water",
+      description: "Tequila, plenty of lime and soda water.",
+      glass: "highball",
+      recipe: [
+        { ingredient: "tequila", amount: 1.5 },
+        { ingredient: "lime-juice", amount: 0.5 },
+        { ingredient: "soda", amount: "fill" },
+      ],
+    },
+  },
+  {
+    id: "paloma",
+    strengths: ["half", "full"],
+    proposal: {
+      name: "Paloma",
+      description: "Tequila and grapefruit juice with lime, topped with soda.",
+      glass: "highball",
+      recipe: [
+        { ingredient: "tequila", amount: 1.5 },
+        { ingredient: "grapefruit-juice", amount: 2 },
+        { ingredient: "lime-juice", amount: 0.25 },
+        { ingredient: "soda", amount: "fill" },
+      ],
+    },
+  },
+  {
+    id: "cape-codder",
+    strengths: ["half", "full"],
+    proposal: {
+      name: "Cape Codder",
+      description: "Vodka and cranberry juice with a squeeze of lime.",
+      glass: "highball",
+      recipe: [
+        { ingredient: "vodka", amount: 1.5 },
+        { ingredient: "lime-juice", amount: 0.25 },
+        { ingredient: "cranberry-juice", amount: "fill" },
+      ],
+    },
+  },
+  {
     id: "mezcal-tonic",
     strengths: ["half", "full"],
     proposal: {

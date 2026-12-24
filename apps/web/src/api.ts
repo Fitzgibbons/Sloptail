@@ -53,7 +53,7 @@ export const api = {
   order: (id: string) => call<Order>(`/orders/${id}`),
   collect: (id: string, userId: string) => call<Order>(`/orders/${id}/collected`, post({ userId })),
   board: () => call<Board>("/board"),
-  catalog: () => call<{ catalog: Ingredient[]; unavailable: string[] }>("/catalog"),
+  catalog: () => call<{ catalog: Ingredient[]; unavailable: string[]; mocktails?: boolean }>("/catalog"),
   userOrders: (userId: string) => call<Order[]>(`/users/${userId}/orders`),
   feedback: (b: FeedbackBody) => call<{ ok: true }>("/feedback", post(b)),
   guestsNamed: (name: string) => call<NamedGuest[]>(`/guests?name=${encodeURIComponent(name)}`),

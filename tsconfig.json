@@ -9,6 +9,7 @@
     { "path": "packages/ticket" },
     { "path": "apps/print-bridge" },
     { "path": "apps/server" },
+    { "path": "apps/server/node" },
     { "path": "apps/web" }
   ]
 }
