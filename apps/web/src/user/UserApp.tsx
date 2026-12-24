@@ -450,9 +450,9 @@ export function UserApp() {
                       { value: "trace", label: "Low alcohol", hint: "(a dash of bitters is fine)" },
                     ]
                   : [
-                      { value: "full", label: "Full strength" },
                       { value: "half", label: "Half strength" },
-                      { value: "double", label: "Double", hint: "(two drinks' worth of spirit in one glass)" },
+                      { value: "full", label: "Full strength" },
+                      { value: "double", label: "Double" },
                     ]
               }
             />

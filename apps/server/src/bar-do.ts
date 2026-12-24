@@ -306,8 +306,21 @@ export class BarDO extends DurableObject<Env> {
       const { state, order } = submitOrder(s, { ...input, now: Date.now() });
       return { state, value: order };
     });
+    if (!result.ok) return result;
+    // The same drink again (a reorder, or two people taking the same classic)
+    // gets the drawing it already has: no second model call, and the ticket
+    // prints straight away.
+    const order = result.value;
+    const same = JSON.stringify(order.proposal);
+    const earlier = Object.values(this.state.orders).find((o) => o.id !== order.id && o.art === "done" && JSON.stringify(o.proposal) === same);
+    const svg = earlier ? await this.ctx.storage.get<string>(artKey(earlier)) : undefined;
+    if (svg) {
+      await this.ctx.storage.put(artKey(order), svg);
+      const reused = await this.mutateOrder((s) => setArt(s, order.id, "done"), order.id);
+      if (reused.ok) return reused;
+    }
     // Start (or keep going with) the ticket drawings.
-    if (result.ok) await this.ctx.storage.setAlarm(Date.now());
+    await this.ctx.storage.setAlarm(Date.now());
     return result;
   }
 
